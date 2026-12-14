@@ -240,16 +240,16 @@ int rmnet_shs_is_skb_stamping_reqd(struct sk_buff *skb, u8 *ret)
 
 			if (hrtimer_active(&rmnet_shs_cfg.hrtimer_wake)) {
 				hrtimer_cancel(&rmnet_shs_cfg.hrtimer_wake);
-				    hrtimer_start(&rmnet_shs_cfg.hrtimer_wake, ns_to_ktime(1200* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
+				    hrtimer_start(&rmnet_shs_cfg.hrtimer_wake, ns_to_ktime(300* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
 				rmnet_shs_wake = 2;
 			} else {
-				hrtimer_start(&rmnet_shs_cfg.hrtimer_wake, ns_to_ktime(1200* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
+				hrtimer_start(&rmnet_shs_cfg.hrtimer_wake, ns_to_ktime(300* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
 				__pm_stay_awake(rmnet_shs_cfg.ws);
 				rmnet_shs_wake = 2;
 			}
 
 			if (!hrtimer_active(&rmnet_shs_cfg.hrtimer_lpm)) {
-			    hrtimer_start(&rmnet_shs_cfg.hrtimer_lpm, ns_to_ktime(950* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
+			    hrtimer_start(&rmnet_shs_cfg.hrtimer_lpm, ns_to_ktime(250* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
 				if (mstime > PING_PERF_DURATION && rmnet_shs_cfg.lpm_ring) {
 					rmnet_shs_mid_err[RMNET_SHS_PING_UNOPTIMIZED]++;
 				} else {
@@ -323,16 +323,16 @@ skip_trace_print_icmp4_rx:
 
 			if (hrtimer_active(&rmnet_shs_cfg.hrtimer_wake)) {
 				hrtimer_cancel(&rmnet_shs_cfg.hrtimer_wake);
-				    hrtimer_start(&rmnet_shs_cfg.hrtimer_wake, ns_to_ktime(1200* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
+				    hrtimer_start(&rmnet_shs_cfg.hrtimer_wake, ns_to_ktime(300* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
 				rmnet_shs_wake = 2;
 			} else {
-				hrtimer_start(&rmnet_shs_cfg.hrtimer_wake, ns_to_ktime(1200* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
+				hrtimer_start(&rmnet_shs_cfg.hrtimer_wake, ns_to_ktime(300* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
 				__pm_stay_awake(rmnet_shs_cfg.ws);
 				rmnet_shs_wake = 2;
 			}
 
 			if (!hrtimer_active(&rmnet_shs_cfg.hrtimer_lpm)) {
-			    hrtimer_start(&rmnet_shs_cfg.hrtimer_lpm, ns_to_ktime(950* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
+			    hrtimer_start(&rmnet_shs_cfg.hrtimer_lpm, ns_to_ktime(250* NS_IN_MS), HRTIMER_MODE_REL| HRTIMER_MODE_PINNED);
 				if (mstime > PING_PERF_DURATION && rmnet_shs_cfg.lpm_ring) {
 					rmnet_shs_mid_err[RMNET_SHS_PING_UNOPTIMIZED]++;
 				} else {
